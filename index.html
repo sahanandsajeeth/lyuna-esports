@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYUNA ESPORTS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1c;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111b30;border-bottom:2px solid #2563eb}
+.logo{font-size:25px;font-weight:900;color:#60a5fa}
+.hero{padding:35px 20px;background:linear-gradient(135deg,#172554,#080e1c)}
+h1{font-size:36px;margin:15px 0}
+p{color:#aab9d0;line-height:1.6}
+main{max-width:850px;margin:auto;padding:20px}
+input,select{width:100%;padding:15px;background:#162238;color:white;border:1px solid #334155;border-radius:10px;margin-bottom:12px}
+button{background:#2563eb;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:#1e293b}
+.filters button.active{background:#2563eb}
+.card{background:#111c30;border:1px solid #263650;border-radius:15px;padding:20px;margin-top:15px}
+.tag{color:#4ade80;font-size:13px;font-weight:bold}
+.gold{color:#facc15}
+.small{font-size:13px;color:#94a3b8}
+footer{text-align:center;padding:25px;color:#94a3b8}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ LYUNA ESPORTS</div>
+<div class="small">SRI LANKA TOURNAMENT FINDER</div>
+</header>
+<section class="hero">
+<div class="tag">FREE FIRE COMMUNITY</div>
+<h1>Find. Join.<br>Dominate.</h1>
+<p>Discover Free Fire tournaments, daily scrims and custom rooms in Sri Lanka.</p>
+<button onclick="document.getElementById('matches').scrollIntoView({behavior:'smooth'})">EXPLORE MATCHES</button>
+</section>
+<main id="matches">
+<h2>🏆 Find Tournaments</h2>
+<input id="search" placeholder="Search tournaments..." oninput="render()">
+<div class="filters">
+<button class="active" onclick="filter('All',this)">All</button>
+<button onclick="filter('Free',this)">Free</button>
+<button onclick="filter('Paid',this)">Paid</button>
+<button onclick="filter('Scrims',this)">Scrims</button>
+</div>
+<div id="list"></div>
+</main>
+<footer>
+LYUNA ESPORTS © 2026
+<p>Independent community platform.<br>Not affiliated with Garena.</p>
+</footer>
+<script>
+let category='All';
+const tournaments=[
+{name:'Daily Squad Scrims',type:'Free',mode:'Scrims',prize:'LKR 1,000',time:'08:00 PM'},
+{name:'LYUNA Champions Cup',type:'Paid',mode:'Squad',prize:'LKR 5,000',time:'09:30 PM'}
+];
+function filter(value,btn){
+category=value;
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+render();
+}
+function render(){
+const q=document.getElementById('search').value.toLowerCase();
+const matches=tournaments.filter(t=>(category==='All'||t.type===category||t.mode===category)&&t.name.toLowerCase().includes(q));
+document.getElementById('list').innerHTML=matches.map(t=>`
+<div class="card">
+<span class="tag">${t.type.toUpperCase()} ENTRY</span>
+<h2>${t.name}</h2>
+<p>${t.mode} • Sri Lanka</p>
+<p>Prize Pool: <strong class="gold">${t.prize}</strong></p>
+<p>Match Time: ${t.time}</p>
+<p class="small">DEMO TOURNAMENT</p>
+<button disabled style="opacity:.6">COMING SOON</button>
+</div>`).join('')||'<p>No tournaments found.</p>';
+}
+render();
+</script>
+</body>
+</html>
